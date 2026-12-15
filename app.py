@@ -124,7 +124,10 @@ LOGO_B64 = ""  # <-- PASTE string base64 logo dari app.py lama di sini (di dalam
 
 def load_logo() -> bytes | None:
     if LOGO_B64.strip():
-        return base64.b64decode(LOGO_B64)
+        try:
+            return base64.b64decode(LOGO_B64)
+        except Exception:
+            return None
     p = Path(__file__).with_name("logo.jpg")
     if p.exists():
         return p.read_bytes()
